@@ -1,0 +1,12 @@
+[Unit]
+Description=Keep prime-agent processes alive under memory pressure
+After=multi-user.target
+
+[Service]
+Type=simple
+ExecStart=/bin/sh -c 'while true; do pgrep -f "prime-agent|rlm.repl" | while read p; do printf -- "-500\n" > /proc/$p/oom_score_adj 2>/dev/null; done; sleep 20; done'
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

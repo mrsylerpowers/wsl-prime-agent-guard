@@ -1,0 +1,5 @@
+Add systemd OOM guard for prime-agent on WSL2
+
+Sets oom_score_adj=-500 on prime-agent and rlm.repl processes every
+20 seconds. --wslconfig appends memory, swap, and gradual reclaim
+settings to .wslconfig.
